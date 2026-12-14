@@ -1,8 +1,8 @@
 name: parameters
 on:
-  issues: 
-    types: 
-      - opened
+  push:
+    paths:
+      - "src/**"
   workflow_dispatch: 
     inputs:
       name:
