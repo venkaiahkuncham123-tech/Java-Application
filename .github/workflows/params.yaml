@@ -1,5 +1,8 @@
 name: parameters
 on:
+  issues: 
+    types: 
+      - opened
   workflow_dispatch: 
     inputs:
       name:
