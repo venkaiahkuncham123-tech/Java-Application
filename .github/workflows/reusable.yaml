@@ -1,0 +1,55 @@
+name: reusable workflow
+on:
+  workflow_call:
+    inputs:
+      distributions:
+        description: Enter Java Distribution Name
+        type: string
+        required: true
+      java-version:
+        description: Enter Java Version To Install
+        type: string
+        required: true
+      building-image:
+        description: Do you want build image
+        type: boolean
+        required: true
+        default: true
+      package-name:
+        description: Enter The Name of the Artifact Package
+        type: string
+        required: true
+      path:
+        description: Enter Path Where Package Will be there
+        type: string
+        required: true
+      download-artifact:
+        description: Enter The Download artifact
+        type: string
+        required: true       
+    
+jobs:
+  git_checkout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: git checkout
+        uses: actions/checkout@v7
+      - name: java installation
+        uses: actions/setup-java@v6
+        with:
+          distribution: ${{ inputs.distributions }}
+          java-version: ${{ inputs.java-version }}
+      - name: building image
+        if: ${{ inputs.building-image == true }}
+        run: |
+          mvn clean package
+      - name: upload-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.package-name }}
+          path: ${{ inputs.path }}
+      - name: download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.download-artifact }}
+          
