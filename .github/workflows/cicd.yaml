@@ -23,9 +23,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: maven version
+        run: mvn --version
       - name: compilation
         run: mvn compile
       - name: testing
         run: mvn test
       - name: packaging
-        run: mvn package
+        run: mvn package 
