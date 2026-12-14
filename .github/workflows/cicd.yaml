@@ -23,6 +23,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: maven installation
+        run: |
+            sudo apt-get update && \
+            sudo apt-get install maven -y          
       - name: maven version
         run: mvn --version
       - name: compilation
