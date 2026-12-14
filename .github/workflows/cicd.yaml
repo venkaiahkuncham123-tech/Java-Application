@@ -34,6 +34,22 @@ jobs:
         with:
           name: app.jar
           path: target/*.jar
+      - name: docker installation
+        uses: docker/setup-qemu-action@v4
+      - name: docker buildx action
+        uses: docker/setup-buildx-action@v4
+      - name: building docker image
+        run: |
+          docker build -t venkaiahk/spring-boot:v1 -f Dockerfile-github .
+      - name: logging to docker
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+      - name: pushing docker image
+        run: |
+          docker push venkaiahk/spring-boot:v1
+        
   donwloading_artifact:
     runs-on: ubuntu-22.04
     needs: 
