@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 jobs:
   git_checkout:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     steps:
       - name: cloning repo
         uses: actions/checkout@v7
@@ -23,7 +23,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
       - name: maven version
         run: mvn --version
       - name: compilation
