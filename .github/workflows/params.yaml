@@ -3,7 +3,8 @@ on:
   push:
     paths:
       - "src/**"
-  workflow_dispatch: 
+  workflow_dispatch:
+    
     inputs:
       name:
         description: "enter the name"
