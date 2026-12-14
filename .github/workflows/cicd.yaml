@@ -40,7 +40,7 @@ jobs:
       - java_installation
     steps:
       - name: donwload artifact
-        uses: : actions/download-artifact@v8
+        uses: actions/download-artifact@v8
         with:
           name: app.jar
       
