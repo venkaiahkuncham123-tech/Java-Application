@@ -1,0 +1,31 @@
+name: java build
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - '*.xml'
+  workflow_dispatch:
+jobs:
+  git_checkout:
+    runs-on: ubuntu-slim
+    steps:
+      - name: cloning repo
+        uses: actions/checkout@v7
+  java_installation:
+    runs-on: ubuntu-slim
+    needs: git_checkout
+    steps:
+      - name: git checkout
+        uses: actions/checkout@v7
+      - name: java installation
+        uses: actions/setup-java@v7
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: compilation
+        run: mvn compile
+      - name: testing
+        run: mvn test
+      - name: packaging
+        run: mvn package
