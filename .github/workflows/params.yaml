@@ -1,0 +1,39 @@
+name: parameters
+on:
+  workflow_dispatch: 
+    inputs:
+      name:
+        description: "enter the name"
+        required: true
+        type: string
+      branches:
+        description: "enter the branch name to clone"
+        required: true
+        default: main
+        type: choice
+        options:
+          - main
+          - dev
+          - qa
+      sonar_analysis:
+        type: boolean
+        description: "Do you need Sonar Analysis"
+        default: false
+permissions: 
+  contents: read
+  id-token: write
+jobs:
+  git_check_out:
+    runs-on: ubuntu-latest
+    steps:
+      - name: file name
+        run: |
+          echo "file name is: ${{ inputs.name }}"
+      - name: branch name is
+        run: |
+          echo "brnach selected is: ${{ inputs.branches }}"
+      - name: sonar analysis
+        if: ${{ inputs.sonar_analysis == true  }}
+        run: |
+          echo "sonar analysis has been completed"
+  
