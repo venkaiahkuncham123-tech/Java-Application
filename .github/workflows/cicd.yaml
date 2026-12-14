@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: maven
       - name: maven version
         run: mvn --version
       - name: compilation
@@ -30,4 +31,4 @@ jobs:
       - name: testing
         run: mvn test
       - name: packaging
-        run: mvn package 
+        run: mvn clean package 
