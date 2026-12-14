@@ -1,0 +1,19 @@
+name: calling reusable workflow
+on:
+  workflow_dispatch: 
+  issues: 
+    types:
+      - opened
+      - closed
+jobs:
+  buid_and_deploy:
+    uses: ./.github/workflows/reusable.yaml
+    with:
+      distributions: 'temurin'
+      java-version: '17' 
+      building-image: true
+      package-name: 'test' 
+      path: 'target/*.jar' 
+      download-artifact: 'test' 
+    secrets: inherit
+            
