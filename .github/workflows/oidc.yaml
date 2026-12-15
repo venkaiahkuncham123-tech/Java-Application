@@ -35,10 +35,7 @@ jobs:
         with:
           nam: cve.html
           path: ./report.html
-      - name: download artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: cve.html        
+         
       - name: Configure AWS Credentials for China region audience
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
