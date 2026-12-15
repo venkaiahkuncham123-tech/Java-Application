@@ -26,6 +26,8 @@ jobs:
           audience: sts.amazonaws.com
           aws-region: eu-north-1
           role-to-assume: arn:aws:iam::606008290227:role/ecr_and_s3_full_access
+      - name: docker login
+        uses: aws-actions/amazon-ecr-login@v2
       - name: pushing docker image
         run: |
           docker push public.ecr.aws/h9l5o2f0/venkaiahk/nginx:${{ github.sha }}
