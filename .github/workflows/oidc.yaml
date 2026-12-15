@@ -16,10 +16,10 @@ jobs:
         uses: docker/setup-buildx-action@v4
       - name: pulling docker image
         run: |
-          docker pull nginx:latest
+          docker pull jenkins/jenkins:lts
       - name: docker tagging
         run: |
-          docker tag nginx:latest public.ecr.aws/h9l5o2f0/venkaiahk/nginx:${{ github.sha }}
+          docker tag jenkins/jenkins:lts public.ecr.aws/h9l5o2f0/venkaiahk/nginx:${{ github.sha }}
       - name: Configure AWS Credentials for China region audience
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
