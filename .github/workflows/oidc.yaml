@@ -28,12 +28,12 @@ jobs:
           role-to-assume: arn:aws:iam::606008290227:role/ecr_and_s3_full_access
       - name: Login to Public ECR
         run: |
-          aws ecr-public get-login-password --region eu-north-1 | \
+          aws ecr-public get-login-password --region us-east-1 | \
           docker login --username AWS --password-stdin public.ecr.aws
       - name: Test Public ECR Auth
         run: |
           aws sts get-caller-identity
-          aws ecr-public get-login-password --region eu-north-1
+          aws ecr-public get-login-password --region us-east-1
       - name: pushing docker image
         run: |
           docker push public.ecr.aws/h9l5o2f0/venkaiahk/nginx:${{ github.sha }}
