@@ -98,6 +98,17 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+ <distributionManagement>
+    <repository>
+        <id>maven-releases</id>
+        <url>http://13.51.150.235:8081/repository/maven-releases/</url>
+    </repository>
+
+    <snapshotRepository>
+        <id>maven-snapshots</id>
+        <url>http://13.51.150.235:8081/repository/maven-snapshots/</url>
+    </snapshotRepository>
+</distributionManagement>
 
   <build>
     <plugins>
@@ -131,18 +142,7 @@
             <artifactId>checkstyle</artifactId>
             <version>10.12.4</version>
           </dependency>
-        </dependencies>
-         <distributionManagement>
-    <repository>
-        <id>maven-releases</id>
-        <url>http://13.51.150.235:8081/repository/maven-releases/</url>
-    </repository>
-
-    <snapshotRepository>
-        <id>maven-snapshots</id>
-        <url>http://13.51.150.235:8081/repository/maven-snapshots/</url>
-    </snapshotRepository>
-</distributionManagement>
+        </dependencies>        
         <executions>
           <execution>
             <id>validate</id>
