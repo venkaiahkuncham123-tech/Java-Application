@@ -125,25 +125,24 @@
           <failOnViolation>true</failOnViolation>
           <includeTestSourceDirectory>true</includeTestSourceDirectory>
         </configuration>
-         <distributionManagement>
-         <repositories>
-    <repository>
-      <id>maven-releases</id>
-      <url>http://13.51.150.235:8081/repository/maven-releases/</url>
-    </repository>
-    <repository>
-      <id>maven-snapshots</id>
-      <url>http://13.51.150.235:8081/repository/maven-snapshots/</url>
-      </repository>
-  </repositories> 
-</distributionManagement>
-        <dependencies>
+         ependencies>
           <dependency>
             <groupId>com.puppycrawl.tools</groupId>
             <artifactId>checkstyle</artifactId>
             <version>10.12.4</version>
           </dependency>
         </dependencies>
+         <distributionManagement>
+    <repository>
+        <id>maven-releases</id>
+        <url>http://13.51.150.235:8081/repository/maven-releases/</url>
+    </repository>
+
+    <snapshotRepository>
+        <id>maven-snapshots</id>
+        <url>http://13.51.150.235:8081/repository/maven-snapshots/</url>
+    </snapshotRepository>
+</distributionManagement>
         <executions>
           <execution>
             <id>validate</id>
