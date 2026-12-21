@@ -16,7 +16,7 @@
   <groupId>io.benco</groupId>
   <artifactId>java-demoapp</artifactId>
   <version>1.0.0-SNAPSHOT</version>
-  <name>java-demoapp</name>
+  <name>demoapp</name>
   <description>Demo project for Spring Boot</description>
 
   <properties>
